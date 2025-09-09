@@ -1,0 +1,9 @@
+# ETL Prompt Template
+
+Generate ETL code with the following:
+
+Source type: {source_type}
+Source detail: {source_detail}
+Destination type: {dest_type}
+Destination detail: {dest_detail}
+Field mapping: {field_mapping}

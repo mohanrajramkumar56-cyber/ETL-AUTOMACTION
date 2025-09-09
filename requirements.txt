@@ -1,0 +1,37 @@
+import streamlit as st
+import pandas as pd
+import google.generativeai as genai
+
+genai.configure(api_key=st.secrets["gemini"]["api_key"])
+model = genai.GenerativeModel('gemini-1.5-flash-latest')
+
+st.title("ETL Code Generator with Gemini")
+uploaded_file = st.file_uploader("Upload CSV or Excel file", type=["csv", "xlsx"])
+if uploaded_file is not None:
+    ...
+    if st.button("Generate ETL Code"):
+        prompt = f"""
+You are an expert ETL developer. Generate Python ETL code based on the following information:
+Source Columns: {columns}
+Field Mapping: {field_mapping}
+Destination Type: {dest_type}
+Destination Details: {dest_detail}
+The code should:
+1. Read the uploaded file.
+2. Apply the field mapping.
+3. Save the data to the destination.
+Provide the full Python code.
+"""
+        try:
+            response = model.generate_content(prompt)
+            generated_code = response.text
+            st.code(generated_code, language="python")
+            st.download_button("Download Code", data=generated_code, file_name="etl_script.py", mime="text/x-python")
+        except Exception as e:
+            st.error(f"Gemini API error: {e}")streamlit
+pandas
+openpyxl
+mysql-connector-python
+psycopg2-binary
+pylint
+google-generativeai
